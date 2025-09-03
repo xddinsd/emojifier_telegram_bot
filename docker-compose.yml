@@ -1,0 +1,26 @@
+
+version: "3.9"
+services:
+  emojibot:
+    build: .
+    restart: unless-stopped
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - DAILY_LIMIT=${DAILY_LIMIT:-10}
+      - ADMINS=${ADMINS}
+      - MODEL_NAME=${MODEL_NAME:-intfloat/multilingual-e5-base}
+      - DEVICE=${DEVICE:-cpu}
+      - EMBED_BATCH_SIZE=${EMBED_BATCH_SIZE:-64}
+      - WORD_CACHE_MAX=${WORD_CACHE_MAX:-20000}
+      - PHRASE_CACHE_MAX=${PHRASE_CACHE_MAX:-20000}
+      - DB_PATH=/data/bot.db
+      - TEMPLATES_PATH=app/bot/templates/messages.ru.yaml
+    volumes:
+      - botdata:/data
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
+volumes:
+  botdata:

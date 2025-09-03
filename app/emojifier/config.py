@@ -1,0 +1,21 @@
+import os
+
+MODEL_NAME = os.getenv("MODEL_NAME", "intfloat/multilingual-e5-base")
+DEVICE = os.getenv("DEVICE", "cpu")  # "cpu" или "cuda"
+EMBED_BATCH_SIZE = int(os.getenv("EMBED_BATCH_SIZE", "64"))
+WORD_CACHE_MAX = int(os.getenv("WORD_CACHE_MAX", "20000"))
+PHRASE_CACHE_MAX = int(os.getenv("PHRASE_CACHE_MAX", "20000"))
+WORKERS = int(os.getenv("WORKERS", "1"))  # для mp-режима в cli/батчах
+
+BASE_MAX_EMOJIS_PER_LINE = 4
+CHORUS_MULTIPLIER = 2.4
+WORD_EMOJI_MAX_PER_CHUNK_BASE = 1
+WORD_EMOJI_MAX_PER_CHUNK_CHORUS = 2
+
+WORD_EMOJI_THRESHOLD_BASE = 0.33
+WORD_EMOJI_THRESHOLD_CHORUS = 0.28
+PHRASE_EMOJI_THRESHOLD_BASE = 0.28
+PHRASE_EMOJI_THRESHOLD_CHORUS = 0.24
+
+INTENSITY_DUP_THR = 0.9
+
